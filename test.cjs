@@ -1,0 +1,12 @@
+const fs=require('fs'),assert=require('assert/strict')
+eval(fs.readFileSync('dist/engine.js','utf8')+`
+const check=(x,y)=>assert.ok(Math.abs(x-y)<1e-9)
+let rows=[1,2,3,4,11].map((y,x)=>({x,y}))
+let a=analyze(rows,3,1,4,4)
+assert.equal(a.oot,1);assert.equal(a.oos,1);check(a.mu,2.5)
+check(analyze(rows.slice(0,4),1,null,null,4).slope,1)
+a=analyze(rows,2,null,null,4)
+check(a.upper,2.5+3/1.128);assert.ok(a.results[4].move&&a.results[4].spc)
+check(analyze([{a:100,b:90,y:90,x:1},{a:200,b:180,y:90,x:2}],4,null,null,2).overall,90)
+demoY.forEach((d,i)=>{let a=analyze(demo(i),i,...limits[i],Math.min(d.length,20));console.log(keys[i],a.count,a.oot,a.oos,a.mean)})
+`)
